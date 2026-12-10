@@ -9,7 +9,6 @@
   /* ---------------------------------------------------------
      Constants & defaults
      --------------------------------------------------------- */
-  const DEFAULT_LEN = 60;
   const LS_CACHE = 'mt60_cache_v1';
   const LS_PENDING = 'mt60_pending_v1';
   const LS_CONN = 'mt60_connection_v1';
@@ -20,71 +19,6 @@
   const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-  const MEALS = [
-    { key: 'breakfast', label: 'Breakfast' },
-    { key: 'coffee', label: '11 AM Coffee' },
-    { key: 'lunch', label: 'Lunch' },
-    { key: 'coconut', label: '3 PM Tender coconut' },
-    { key: 'fruit', label: '5 PM Fruit' },
-    { key: 'dinner', label: 'Dinner' },
-    { key: 'snacks', label: 'Additional snacks' }
-  ];
-
-  // days: null = every day, otherwise list of weekday numbers (0 = Sunday)
-  const DEFAULT_ROUTINES = [
-    { key: 'wake', name: 'Wake up before 7 AM', time: 'Before 7:00 AM', days: null },
-    { key: 'oil_pulling', name: 'Oil pulling', time: 'Morning', days: null },
-    { key: 'bath', name: 'Bath', time: 'Morning', days: null },
-    { key: 'hair_wash', name: 'Hair wash', time: 'Morning', days: [1, 5] },
-    { key: 'oil_thu', name: 'Apply hair/body oil', time: 'Thursday morning', days: [4] },
-    { key: 'oil_sun', name: 'Apply oil', time: 'Sunday night', days: [0] },
-    { key: 'hot_water', name: 'Drink hot water', time: 'Morning', days: null },
-    { key: 'prep_meals', name: 'Prepare breakfast and lunch', time: 'Morning', days: null },
-    { key: 'coffee', name: 'Coffee', time: '11:00 AM', days: null },
-    { key: 'lunch', name: 'Lunch', time: 'Before 1:30 PM', days: null },
-    { key: 'coconut', name: 'Tender coconut', time: 'Before 3:00 PM', days: null },
-    { key: 'fruit', name: 'Fruit', time: 'Before 5:00 PM', days: null },
-    { key: 'dinner', name: 'Dinner', time: '7:00 PM', days: null },
-    { key: 'soak', name: 'Soak horse gram/green gram OR knead flour', time: 'Night', days: null }
-  ];
-
-  // Nutrition values are typical home-cooked estimates. Edit them in Settings → Weekly meal schedule.
-  const FOODS = {
-    pesarattu: { food: 'Pesarattu', quantity: '2 medium', calories: 260, protein: 12, fibre: 6 },
-    eggs: { food: 'Boiled eggs', quantity: '2 eggs', calories: 155, protein: 13, fibre: 0 },
-    chapathi: { food: 'Chapathi', quantity: '2 medium', calories: 240, protein: 6, fibre: 4 },
-    soya: { food: 'Soya chunks curry', quantity: '30 g dry soya', calories: 130, protein: 16, fibre: 4 },
-    paneer: { food: 'Paneer', quantity: '75 g', calories: 200, protein: 14, fibre: 0 },
-    kollu: { food: 'Kollu (horse gram) dosa', quantity: '2 medium', calories: 240, protein: 9, fibre: 5 },
-    rice: { food: 'Rice', quantity: '1 cup cooked', calories: 200, protein: 4, fibre: 1 },
-    curd: { food: 'Curd', quantity: '100 g', calories: 60, protein: 3.5, fibre: 0 },
-    veg: { food: 'Vegetables (poriyal/kootu)', quantity: '1 cup', calories: 80, protein: 2.5, fibre: 4 },
-    gram: { food: 'Horse gram / green gram', quantity: '½ cup cooked', calories: 110, protein: 7, fibre: 5 },
-    coffee: { food: 'Milk coffee', quantity: '1 cup', calories: 110, protein: 5, fibre: 0 },
-    coconut: { food: 'Tender coconut', quantity: '1 coconut', calories: 60, protein: 1, fibre: 1 },
-    fruit: { food: 'Fruit', quantity: '1 medium', calories: 80, protein: 1, fibre: 4 }
-  };
-
-  const WEEK_MENU = {
-    // breakfast foods, dinner foods
-    mon: [['pesarattu', 'eggs'], ['pesarattu']],
-    tue: [['chapathi', 'soya'], ['chapathi', 'soya']],
-    wed: [['kollu', 'eggs'], ['kollu']],
-    thu: [['pesarattu', 'eggs'], ['pesarattu']],
-    fri: [['chapathi', 'paneer'], ['chapathi', 'paneer']],
-    sat: [['kollu', 'eggs'], ['kollu']],
-    sun: [['pesarattu', 'eggs'], ['pesarattu']]
-  };
-
-  const QUICK_PICKS = [
-    { food: 'Banana', quantity: '1 medium', calories: 105, protein: 1.3, fibre: 3 },
-    { food: 'Apple', quantity: '1 medium', calories: 95, protein: 0.5, fibre: 4.4 },
-    { food: 'Guava', quantity: '1 medium', calories: 68, protein: 2.6, fibre: 5.4 },
-    { food: 'Almonds', quantity: '10 pieces', calories: 70, protein: 2.5, fibre: 1.5 },
-    { food: 'Walnuts', quantity: '3 whole', calories: 100, protein: 2.3, fibre: 1 },
-    { food: 'Seeds laddu', quantity: '1 small', calories: 120, protein: 3, fibre: 2 }
-  ];
 
   const EXERCISE_TYPES = ['Walking', 'Yoga', 'Strength', 'Cardio', 'Dance', 'Cycling', 'Stretching', 'Other'];
 
@@ -97,46 +31,46 @@
     { key: 'exercise', label: 'Exercise target reached' }
   ];
 
-  function buildDefaultMealPlan() {
+  function emptyMealPlan() {
     const plan = {};
-    DAY_KEYS.forEach(function (dk) {
-      const [bf, dn] = WEEK_MENU[dk];
-      const items = [];
-      const add = function (meal, fk, n) {
-        items.push(Object.assign({ id: dk + '-' + meal + '-' + n, meal: meal }, FOODS[fk]));
-      };
-      bf.forEach(function (f, i) { add('breakfast', f, i + 1); });
-      add('coffee', 'coffee', 1);
-      ['rice', 'curd', 'veg', 'gram'].forEach(function (f, i) { add('lunch', f, i + 1); });
-      add('coconut', 'coconut', 1);
-      add('fruit', 'fruit', 1);
-      dn.forEach(function (f, i) { add('dinner', f, i + 1); });
-      plan[dk] = items;
-    });
+    DAY_KEYS.forEach(function (dk) { plan[dk] = []; });
     return plan;
   }
 
   function defaultSettings() {
     return {
       start_date: '',
-      program_days: DEFAULT_LEN,
-      calorie_target: 1600,
-      protein_target: 60,
-      fibre_target: 25,
-      flex_calories: 300,
-      water_target_l: 2.5,
-      step_target: 8000,
-      exercise_target: 30,
-      height_cm: 161,
-      weight_unit: 'kg',
+      program_days: 0,
+      calorie_target: 0,
+      protein_target: 0,
+      fibre_target: 0,
+      flex_calories: 0,
+      water_target_l: 0,
+      step_target: 0,
+      exercise_target: 0,
+      height_cm: 0,
+      weight_unit: '',
       streak_rules: {
-        min_goals: 4,
-        routine_pct: 80,
-        goals: { routine: true, calories: true, protein: true, water: true, steps: true, exercise: true }
+        min_goals: 0,
+        routine_pct: 0,
+        goals: {
+          routine: false,
+          calories: false,
+          protein: false,
+          water: false,
+          steps: false,
+          exercise: false
+        }
       },
-      routines: DEFAULT_ROUTINES.map(function (r) { return Object.assign({}, r); }),
-      meal_plan: buildDefaultMealPlan()
+      routines: [],
+      meal_categories: [],
+      quick_picks: [],
+      meal_plan: emptyMealPlan()
     };
+  }
+
+  function mealCategories() {
+    return (settings.meal_categories || []).map(function (label) { return { key: label, label: label }; });
   }
 
   /* ---------------------------------------------------------
@@ -417,7 +351,7 @@
      Domain logic
      --------------------------------------------------------- */
   function startDate() { return isValidDate(settings.start_date) ? settings.start_date : ''; }
-  function programDays() { return Math.max(1, Math.min(1000, Math.round(num(settings.program_days, DEFAULT_LEN)))); }
+  function programDays() { return Math.max(1, Math.min(1000, Math.round(num(settings.program_days)))); }
   function endDate() { return startDate() ? addDays(startDate(), programDays() - 1) : ''; }
   function dayNumber(date) { return startDate() ? diffDays(startDate(), date) + 1 : 0; }
   function inProgram(date) { const n = dayNumber(date); return n >= 1 && n <= programDays(); }
@@ -786,12 +720,17 @@
     const flex = num(settings.flex_calories);
     const waterTarget = num(settings.water_target_l) * 1000;
 
-    const groups = MEALS.map(function (m) {
+    const categories = mealCategories();
+    const knownCategories = categories.map(function (m) { return m.key; });
+    const extraCategories = Array.from(new Set(entries.map(function (e) { return e.meal; }).filter(function (meal) {
+      return meal && knownCategories.indexOf(meal) === -1;
+    }))).map(function (meal) { return { key: meal, label: meal }; });
+    if (entries.some(function (e) { return !e.meal; })) extraCategories.push({ key: '', label: 'Uncategorized' });
+    const groups = categories.concat(extraCategories).map(function (m) {
       const items = entries.filter(function (e) { return e.meal === m.key; });
-      if (!items.length && m.key !== 'snacks') return '';
+      if (!items.length) return '';
       const mealCal = items.reduce(function (s, e) { return s + (e.status === 'consumed' ? e.calories : 0); }, 0);
-      const rows = items.map(foodRow).join('') || '<li class="empty-line">No snacks added. Tap + to add something you ate.</li>';
-      return '<div class="meal-group"><div class="meal-head"><h4>' + m.label + '</h4><span>' + fmtInt(mealCal) + ' kcal</span></div><ul class="list">' + rows + '</ul></div>';
+      return '<div class="meal-group"><div class="meal-head"><h4>' + esc(m.label) + '</h4><span>' + fmtInt(mealCal) + ' kcal</span></div><ul class="list">' + items.map(foodRow).join('') + '</ul></div>';
     }).join('');
 
     $('#view-food').innerHTML =
@@ -809,7 +748,7 @@
       '<div class="card">' +
       '<div class="card-head"><div><h3 class="card-title">' + DAY_NAMES[weekday(date)] + '’s meals</h3><p class="card-sub">Tick what you ate · Skip what you didn’t</p></div>' +
       '<button class="btn sm light" type="button" data-action="add-food" aria-label="Add food">' + '<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>' +
-      groups +
+      (groups || '<p class="empty">No meals logged or planned yet. Add categories and a meal schedule in Settings, or log food here.</p>') +
       '</div>' +
 
       '<div class="card">' +
@@ -822,7 +761,7 @@
       '<button class="btn secondary" type="button" data-action="water" data-ml="1000">+1 L</button>' +
       '</div>' +
       '<form class="inline-form" data-form="water">' +
-      '<input type="number" inputmode="numeric" min="-5000" max="5000" step="50" name="ml" placeholder="Custom ml (e.g. 300)" aria-label="Custom water amount in ml">' +
+      '<input type="number" inputmode="numeric" min="-5000" max="5000" step="50" name="ml" placeholder="Custom ml" aria-label="Custom water amount in ml">' +
       '<button class="btn sm" type="submit">Add</button>' +
       '</form>' +
       '<div class="btn-row" style="margin-top:8px"><button class="btn ghost sm" type="button" data-action="water" data-ml="-250" ' + (c.water_ml <= 0 ? 'disabled' : '') + '>Undo 250 ml</button>' +
@@ -870,10 +809,10 @@
       '<div class="card" id="exStatus">' + exerciseStatusHtml() + '</div>' +
       '<div class="card">' +
       '<h3 class="card-title" style="margin-bottom:12px">Log activity</h3>' +
-      '<label class="field"><span>Total steps</span><input type="number" inputmode="numeric" min="0" max="100000" step="1" data-ex="steps" value="' + (ex.steps !== undefined && ex.steps !== '' ? esc(ex.steps) : '') + '" placeholder="e.g. 6200"></label>' +
+      '<label class="field"><span>Total steps</span><input type="number" inputmode="numeric" min="0" max="100000" step="1" data-ex="steps" value="' + (ex.steps !== undefined && ex.steps !== '' ? esc(ex.steps) : '') + '" placeholder="0"></label>' +
       '<div class="btn-row" style="margin:-4px 0 12px"><button class="btn secondary sm" type="button" data-action="steps-add" data-n="500">+500</button><button class="btn secondary sm" type="button" data-action="steps-add" data-n="1000">+1,000</button><button class="btn secondary sm" type="button" data-action="steps-add" data-n="2000">+2,000</button></div>' +
       '<form class="inline-form" data-form="steps" style="margin:0 0 4px">' +
-      '<input type="number" inputmode="numeric" min="1" max="100000" step="1" name="n" placeholder="Add steps (e.g. 1250)" aria-label="Number of steps to add">' +
+      '<input type="number" inputmode="numeric" min="1" max="100000" step="1" name="n" placeholder="Steps to add" aria-label="Number of steps to add">' +
       '<button class="btn sm" type="submit">Add</button>' +
       '</form>' +
       '<p class="help" style="margin:4px 0 12px">Adds to today’s total — handy after each walk. To set an exact total, type it in “Total steps”.</p>' +
@@ -1301,7 +1240,7 @@
       }
       case 'open-checkin': openCheckin(pendingCheckinWeek()); break;
       case 'view-checkin': openCheckin(t.dataset.id); break;
-      case 'quick-pick': fillFoodForm(QUICK_PICKS[num(t.dataset.i)]); break;
+      case 'quick-pick': fillFoodForm((settings.quick_picks || [])[num(t.dataset.i)]); break;
     }
   });
 
@@ -1378,14 +1317,15 @@
     openModal(
       '<h3 id="sheetTitle">' + (f ? 'Edit food' : 'Add food') + '</h3>' +
       '<p class="sub">' + prettyDate(viewDate, true) + ' · counts toward your flexible ' + fmtInt(settings.flex_calories) + ' kcal</p>' +
-      (f ? '' : '<div class="quick-picks">' + QUICK_PICKS.map(function (q, i) { return '<button type="button" data-action="quick-pick" data-i="' + i + '">' + esc(q.food) + '</button>'; }).join('') + '</div>') +
+      (f || !(settings.quick_picks || []).length ? '' : '<div class="quick-picks">' + settings.quick_picks.map(function (item, i) {
+        return '<button type="button" data-action="quick-pick" data-i="' + i + '">' + esc(item.food) + '</button>';
+      }).join('') + '</div>') +
       '<form id="foodForm" novalidate>' +
-      '<label class="field"><span>Food name *</span><input type="text" name="food" required maxlength="80" autocomplete="off" value="' + esc(f ? f.food : '') + '" placeholder="e.g. Banana"></label>' +
+      '<label class="field"><span>Food name *</span><input type="text" name="food" required maxlength="80" autocomplete="off" value="' + esc(f ? f.food : '') + '" placeholder="Enter food name"></label>' +
       '<div class="grid-2">' +
       '<label class="field"><span>Quantity</span><input type="text" name="quantity" maxlength="40" value="' + esc(f ? f.quantity : '') + '" placeholder="1 medium"></label>' +
-      '<label class="field"><span>Meal category</span><select name="meal">' + MEALS.map(function (m) {
-        return '<option value="' + m.key + '"' + ((f ? f.meal : 'snacks') === m.key ? ' selected' : '') + '>' + m.label + '</option>';
-      }).join('') + '</select></label>' +
+      '<label class="field"><span>Meal category</span><input type="text" name="meal" list="mealCategoryOptions" value="' + esc(f ? f.meal : '') + '" placeholder="Optional">' +
+      '<datalist id="mealCategoryOptions">' + mealCategories().map(function (m) { return '<option value="' + esc(m.label) + '"></option>'; }).join('') + '</datalist></label>' +
       '</div>' +
       '<div class="grid-3">' +
       '<label class="field"><span>Calories *</span><input type="number" inputmode="decimal" name="calories" min="0" max="5000" step="any" required value="' + (f ? esc(f.calories) : '') + '" placeholder="kcal"></label>' +
@@ -1418,11 +1358,15 @@
     });
     if (!f) setTimeout(function () { const i = $('#foodForm input[name="food"]'); if (i) i.focus(); }, 250);
   }
-  function fillFoodForm(q) {
-    const fm = $('#foodForm');
-    if (!fm || !q) return;
-    fm.food.value = q.food; fm.quantity.value = q.quantity; fm.calories.value = q.calories;
-    fm.protein.value = q.protein; fm.fibre.value = q.fibre; fm.meal.value = 'snacks';
+  function fillFoodForm(item) {
+    const form = $('#foodForm');
+    if (!form || !item) return;
+    form.food.value = item.food;
+    form.quantity.value = item.quantity || '';
+    form.calories.value = item.calories;
+    form.protein.value = item.protein;
+    form.fibre.value = item.fibre;
+    form.meal.value = mealCategories()[0] ? mealCategories()[0].key : '';
   }
 
   /* ----- Weight form ----- */
@@ -1433,7 +1377,7 @@
       '<form id="weightForm" novalidate>' +
       '<div class="grid-2">' +
       '<label class="field"><span>Date</span><input type="date" name="date" value="' + t + '" max="' + t + '" required></label>' +
-      '<label class="field"><span>Weight (' + wUnit() + ')</span><input type="number" inputmode="decimal" name="weight" min="20" max="400" step="0.1" required placeholder="e.g. 62.4"></label>' +
+      '<label class="field"><span>Weight (' + wUnit() + ')</span><input type="number" inputmode="decimal" name="weight" min="20" max="400" step="0.1" required placeholder="0"></label>' +
       '</div>' +
       '<div class="btn-row"><button type="button" class="btn secondary" data-close>Cancel</button><button type="submit" class="btn">Save</button></div>' +
       '</form>'
@@ -1607,10 +1551,14 @@
   let planDay = DAY_KEYS[new Date().getDay()];
   let draftPlan = null;
   let draftRoutines = [];
+  let draftMealCategories = [];
+  let draftQuickPicks = [];
 
   function openSettings() {
     draftPlan = JSON.parse(JSON.stringify(settings.meal_plan));
     draftRoutines = JSON.parse(JSON.stringify(settings.routines));
+    draftMealCategories = (settings.meal_categories || []).slice();
+    draftQuickPicks = JSON.parse(JSON.stringify(settings.quick_picks || []));
     renderSettings();
     $('#settingsPage').hidden = false;
     $('#settingsPage').scrollTop = 0;
@@ -1641,7 +1589,7 @@
       '<form class="card" id="targetsForm" novalidate><h3 class="card-title">Program &amp; daily targets</h3>' +
       '<div class="grid-2">' +
       '<label class="field"><span>Start date (Day 1)</span><input type="date" name="start_date" value="' + esc(s.start_date) + '"></label>' +
-      numField('Program length (days)', 'program_days', programDays(), 'min="1" max="1000" step="1"') +
+      numField('Program length (days)', 'program_days', s.program_days, 'min="1" max="1000" step="1"') +
       '</div>' +
       '<p class="help">' + (startDate() ? 'Ends ' + prettyDate(endDate(), true) + '. ' : '') + 'Want more time? Extend any time — your progress is kept.</p>' +
       '<div class="btn-row" style="margin-bottom:14px"><button class="btn secondary sm" type="button" data-extend="7">+7 days</button><button class="btn secondary sm" type="button" data-extend="30">+30 days</button><button class="btn secondary sm" type="button" data-extend="60">+60 days</button></div>' +
@@ -1655,7 +1603,7 @@
       numField('Exercise (minutes)', 'exercise_target', s.exercise_target, 'min="0" max="600" step="5"') +
       numField('Height (cm)', 'height_cm', s.height_cm, 'min="100" max="250" step="0.5"') +
       '</div>' +
-      '<label class="field"><span>Weight unit</span><select name="weight_unit"><option value="kg"' + (s.weight_unit === 'kg' ? ' selected' : '') + '>Kilograms (kg)</option><option value="lb"' + (s.weight_unit === 'lb' ? ' selected' : '') + '>Pounds (lb)</option></select></label>' +
+      '<label class="field"><span>Weight unit</span><select name="weight_unit"><option value=""' + (!s.weight_unit ? ' selected' : '') + '>Choose a unit</option><option value="kg"' + (s.weight_unit === 'kg' ? ' selected' : '') + '>Kilograms (kg)</option><option value="lb"' + (s.weight_unit === 'lb' ? ' selected' : '') + '>Pounds (lb)</option></select></label>' +
       '<h3 class="card-title" style="margin-top:8px">Streak rules</h3>' +
       '<p class="help" style="margin-top:-6px">A day is “completed” when at least this many of the selected goals are met.</p>' +
       GOALS.map(function (g) {
@@ -1675,9 +1623,22 @@
       '<div class="btn-row"><button class="btn secondary" type="button" id="addRoutine">+ Add habit</button><button class="btn" type="button" id="saveRoutines">Save routine</button></div>' +
       '</div>' +
 
+      '<div class="card" id="mealCategoriesCard"><h3 class="card-title">Meal categories</h3>' +
+      '<p class="help">Create your own categories before adding items to the weekly schedule. These are stored in your app settings.</p>' +
+      '<div id="mealCategoryItems"></div>' +
+      '<div class="inline-form"><input type="text" id="newMealCategory" maxlength="40" placeholder="Category name" aria-label="New meal category"><button class="btn secondary" type="button" id="addMealCategory">Add</button></div>' +
+      '<button class="btn block" type="button" id="saveMealCategories">Save categories</button>' +
+      '</div>' +
+
+      '<div class="card" id="quickPicksCard"><h3 class="card-title">Quick food picks</h3>' +
+      '<p class="help">Add your own reusable food entries. They appear as shortcuts when logging food.</p>' +
+      '<div id="quickPickItems"></div>' +
+      '<div class="btn-row"><button class="btn secondary" type="button" id="addQuickPick">+ Add food</button><button class="btn" type="button" id="saveQuickPicks">Save quick picks</button></div>' +
+      '</div>' +
+
       // Meal plan
       '<div class="card" id="mealCard"><h3 class="card-title">Weekly meal schedule</h3>' +
-      '<p class="help" style="margin-top:-6px">Repeats every week for your whole program. Nutrition values are estimates — adjust to your portions. Past days you already ticked keep their recorded values.</p>' +
+      '<p class="help" style="margin-top:-6px">Add your foods, portions, and nutrition values for each day. The schedule repeats weekly. Past days you already ticked keep their recorded values.</p>' +
       '<div class="day-tabs">' + DAY_KEYS.map(function (dk, i) { return '<button type="button" class="' + (dk === planDay ? 'on' : '') + '" data-plan-day="' + dk + '">' + DAY_SHORT[i] + '</button>'; }).join('') + '</div>' +
       '<div id="planItems"></div>' +
       '<div class="btn-row"><button class="btn secondary" type="button" id="addPlanItem">+ Add item</button><button class="btn" type="button" id="savePlan">Save meal plan</button></div>' +
@@ -1699,7 +1660,29 @@
 
     renderPlanItems();
     renderRoutineItems();
+    renderMealCategories();
+    renderQuickPicks();
     bindSettings();
+  }
+
+  function renderMealCategories() {
+    $('#mealCategoryItems').innerHTML = draftMealCategories.length ? draftMealCategories.map(function (label, i) {
+      return '<div class="inline-form"><input type="text" data-meal-category="' + i + '" maxlength="40" value="' + esc(label) + '" aria-label="Meal category ' + (i + 1) + '">' +
+        '<button class="btn danger sm" type="button" data-remove-meal-category="' + i + '">Remove</button></div>';
+    }).join('') : '<div class="empty">No categories yet. Add the meal group names you use.</div>';
+  }
+
+  function renderQuickPicks() {
+    $('#quickPickItems').innerHTML = draftQuickPicks.length ? draftQuickPicks.map(function (item, i) {
+      return '<div class="plan-item" data-qpi="' + i + '">' +
+        '<label class="field"><span>Food</span><input type="text" data-qpk="food" maxlength="80" value="' + esc(item.food || '') + '"></label>' +
+        '<div class="grid-2"><label class="field"><span>Quantity</span><input type="text" data-qpk="quantity" maxlength="40" value="' + esc(item.quantity || '') + '"></label>' +
+        '<label class="field"><span>Calories</span><input type="number" inputmode="decimal" min="0" step="any" data-qpk="calories" value="' + esc(item.calories || 0) + '"></label>' +
+        '<label class="field"><span>Protein (g)</span><input type="number" inputmode="decimal" min="0" step="any" data-qpk="protein" value="' + esc(item.protein || 0) + '"></label>' +
+        '<label class="field"><span>Fibre (g)</span><input type="number" inputmode="decimal" min="0" step="any" data-qpk="fibre" value="' + esc(item.fibre || 0) + '"></label></div>' +
+        '<div class="plan-item-foot"><button class="btn danger sm" type="button" data-remove-quick-pick="' + i + '">Remove</button></div>' +
+        '</div>';
+    }).join('') : '<div class="empty">No quick picks yet. Add foods you log often.</div>';
   }
 
   function renderRoutineItems() {
@@ -1726,7 +1709,7 @@
     const items = draftPlan[planDay] || [];
     $('#planItems').innerHTML = items.length ? items.map(function (it, i) {
       return '<div class="plan-item" data-i="' + i + '">' +
-        '<div class="grid-2"><label class="field"><span>Meal</span><select data-k="meal">' + MEALS.map(function (m) { return '<option value="' + m.key + '"' + (it.meal === m.key ? ' selected' : '') + '>' + m.label + '</option>'; }).join('') + '</select></label>' +
+        '<div class="grid-2"><label class="field"><span>Meal</span><select data-k="meal"><option value="">Select category</option>' + mealCategories().concat(it.meal && !mealCategories().some(function (m) { return m.key === it.meal; }) ? [{ key: it.meal, label: it.meal }] : []).map(function (m) { return '<option value="' + esc(m.key) + '"' + (it.meal === m.key ? ' selected' : '') + '>' + esc(m.label) + '</option>'; }).join('') + '</select></label>' +
         '<label class="field"><span>Quantity</span><input type="text" data-k="quantity" value="' + esc(it.quantity) + '" maxlength="40"></label></div>' +
         '<label class="field"><span>Food</span><input type="text" data-k="food" value="' + esc(it.food) + '" maxlength="80"></label>' +
         '<div class="grid-3"><label class="field"><span>kcal</span><input type="number" inputmode="decimal" step="any" min="0" data-k="calories" value="' + esc(it.calories) + '"></label>' +
@@ -1740,6 +1723,78 @@
   }
 
   function bindSettings() {
+    const categoryCard = $('#mealCategoriesCard');
+    categoryCard.addEventListener('input', function (e) {
+      const index = Number(e.target.dataset.mealCategory);
+      if (Number.isInteger(index) && index >= 0) draftMealCategories[index] = e.target.value;
+    });
+    categoryCard.addEventListener('click', function (e) {
+      const remove = e.target.closest('[data-remove-meal-category]');
+      if (remove) {
+        draftMealCategories.splice(num(remove.dataset.removeMealCategory), 1);
+        renderMealCategories();
+      }
+    });
+    $('#addMealCategory').addEventListener('click', function () {
+      const input = $('#newMealCategory');
+      const label = input.value.trim();
+      if (!label) { toast('Enter a meal category name', 'err'); input.focus(); return; }
+      if (draftMealCategories.some(function (item) { return item.toLowerCase() === label.toLowerCase(); })) {
+        toast('That meal category already exists', 'err');
+        input.focus();
+        return;
+      }
+      draftMealCategories.push(label);
+      renderMealCategories();
+      input.value = '';
+      input.focus();
+    });
+    $('#saveMealCategories').addEventListener('click', function () {
+      const cleaned = draftMealCategories.map(function (label) { return String(label || '').trim(); });
+      if (cleaned.some(function (label) { return !label; })) { toast('Meal categories cannot be empty', 'err'); return; }
+      if (new Set(cleaned.map(function (label) { return label.toLowerCase(); })).size !== cleaned.length) {
+        toast('Meal categories must be unique', 'err');
+        return;
+      }
+      settings.meal_categories = cleaned;
+      saveSettingKeys(['meal_categories']);
+      renderMealCategories();
+      renderPlanItems();
+      toast('Meal categories saved', 'ok');
+    });
+
+    const quickPicksCard = $('#quickPicksCard');
+    quickPicksCard.addEventListener('input', function (e) {
+      const field = e.target.dataset.qpk;
+      const row = e.target.closest('[data-qpi]');
+      if (!field || !row) return;
+      const index = num(row.dataset.qpi);
+      draftQuickPicks[index][field] = field === 'food' || field === 'quantity' ? e.target.value : num(e.target.value);
+    });
+    quickPicksCard.addEventListener('click', function (e) {
+      const remove = e.target.closest('[data-remove-quick-pick]');
+      if (remove) {
+        draftQuickPicks.splice(num(remove.dataset.removeQuickPick), 1);
+        renderQuickPicks();
+      }
+    });
+    $('#addQuickPick').addEventListener('click', function () {
+      draftQuickPicks.push({ food: '', quantity: '', calories: 0, protein: 0, fibre: 0 });
+      renderQuickPicks();
+      const last = $$('#quickPickItems .plan-item').pop();
+      if (last) { const input = $('input[data-qpk="food"]', last); if (input) input.focus(); }
+    });
+    $('#saveQuickPicks').addEventListener('click', function () {
+      const cleaned = draftQuickPicks.map(function (item) {
+        return Object.assign({}, item, { food: String(item.food || '').trim(), quantity: String(item.quantity || '').trim() });
+      });
+      if (cleaned.some(function (item) { return !item.food; })) { toast('Every quick pick needs a food name', 'err'); return; }
+      settings.quick_picks = cleaned;
+      saveSettingKeys(['quick_picks']);
+      renderQuickPicks();
+      toast('Quick picks saved', 'ok');
+    });
+
     $('#connForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       const url = e.target.url.value.trim(), token = e.target.token.value.trim();
@@ -1754,6 +1809,8 @@
       }
       draftPlan = JSON.parse(JSON.stringify(settings.meal_plan));
     draftRoutines = JSON.parse(JSON.stringify(settings.routines));
+    draftMealCategories = (settings.meal_categories || []).slice();
+    draftQuickPicks = JSON.parse(JSON.stringify(settings.quick_picks || []));
       renderSettings();
     });
     $('#syncNow').addEventListener('click', async function () {
@@ -1761,6 +1818,8 @@
       await Sync.load({ announce: true });
       draftPlan = JSON.parse(JSON.stringify(settings.meal_plan));
     draftRoutines = JSON.parse(JSON.stringify(settings.routines));
+    draftMealCategories = (settings.meal_categories || []).slice();
+    draftQuickPicks = JSON.parse(JSON.stringify(settings.quick_picks || []));
       renderSettings();
     });
 
@@ -1768,20 +1827,40 @@
       e.preventDefault();
       const f = e.target;
       if (f.start_date.value && !isValidDate(f.start_date.value)) { toast('Please choose a valid start date', 'err'); return; }
+      const requestedDays = num(f.program_days.value, NaN);
+      if (!Number.isInteger(requestedDays) || requestedDays < 1 || requestedDays > 1000) {
+        toast('Enter a program length from 1 to 1000 days', 'err');
+        f.program_days.focus();
+        return;
+      }
+      if (!f.weight_unit.value) { toast('Choose your weight unit', 'err'); f.weight_unit.focus(); return; }
       const posOr = function (v, d) { const n = num(v, NaN); return isFinite(n) && n >= 0 ? n : d; };
       settings.start_date = f.start_date.value;
-      settings.program_days = Math.max(1, Math.min(1000, Math.round(posOr(f.program_days.value, programDays()))));
+      settings.program_days = requestedDays;
       ['calorie_target', 'flex_calories', 'protein_target', 'fibre_target', 'water_target_l', 'step_target', 'exercise_target', 'height_cm'].forEach(function (k) {
         settings[k] = posOr(f[k].value, settings[k]);
       });
       settings.weight_unit = f.weight_unit.value === 'lb' ? 'lb' : 'kg';
       const goals = {};
       GOALS.forEach(function (g) { goals[g.key] = f['goal_' + g.key].checked; });
-      if (!Object.values(goals).some(Boolean)) { toast('Select at least one streak goal', 'err'); return; }
+      const enabledGoals = Object.values(goals).filter(Boolean).length;
+      if (!enabledGoals) { toast('Select at least one streak goal', 'err'); return; }
+      const minimumGoals = num(f.min_goals.value, NaN);
+      const routinePct = num(f.routine_pct.value, NaN);
+      if (!Number.isInteger(minimumGoals) || minimumGoals < 1 || minimumGoals > enabledGoals) {
+        toast('Set the minimum goals to a number from 1 up to the number of selected goals', 'err');
+        f.min_goals.focus();
+        return;
+      }
+      if (!Number.isInteger(routinePct) || routinePct < 10 || routinePct > 100) {
+        toast('Set the routine goal from 10 to 100 percent', 'err');
+        f.routine_pct.focus();
+        return;
+      }
       settings.streak_rules = {
         goals: goals,
-        min_goals: Math.max(1, Math.min(6, Math.round(posOr(f.min_goals.value, 4)))),
-        routine_pct: Math.max(10, Math.min(100, Math.round(posOr(f.routine_pct.value, 80))))
+        min_goals: minimumGoals,
+        routine_pct: routinePct
       };
       saveSettingKeys(['start_date', 'program_days', 'calorie_target', 'flex_calories', 'protein_target', 'fibre_target', 'water_target_l', 'step_target', 'exercise_target', 'height_cm', 'weight_unit', 'streak_rules']);
       toast('Targets saved', 'ok');
@@ -1854,7 +1933,7 @@
     mealCard.addEventListener('change', function (e) { if (e.target.dataset.k === 'meal' || ['calories'].indexOf(e.target.dataset.k) > -1) renderPlanItems(); });
     $('#addPlanItem').addEventListener('click', function () {
       draftPlan[planDay] = draftPlan[planDay] || [];
-      draftPlan[planDay].push({ id: uid(planDay), meal: 'snacks', food: '', quantity: '', calories: 0, protein: 0, fibre: 0 });
+      draftPlan[planDay].push({ id: uid(planDay), meal: mealCategories()[0] ? mealCategories()[0].key : '', food: '', quantity: '', calories: 0, protein: 0, fibre: 0 });
       renderPlanItems();
       const last = $$('#planItems .plan-item').pop();
       if (last) { const inp = $('input[data-k="food"]', last); if (inp) inp.focus(); }
@@ -1869,8 +1948,8 @@
     });
     $('#savePlan').addEventListener('click', function () {
       for (const dk of DAY_KEYS) {
-        const bad = (draftPlan[dk] || []).find(function (it) { return !String(it.food || '').trim(); });
-        if (bad) { toast('Every item needs a food name (' + DAY_NAMES[DAY_KEYS.indexOf(dk)] + ')', 'err'); return; }
+        const bad = (draftPlan[dk] || []).find(function (it) { return !String(it.food || '').trim() || !String(it.meal || '').trim(); });
+        if (bad) { toast('Every scheduled item needs a food name and meal category (' + DAY_NAMES[DAY_KEYS.indexOf(dk)] + ')', 'err'); return; }
       }
       settings.meal_plan = JSON.parse(JSON.stringify(draftPlan));
       saveSettingKeys(['meal_plan']);
@@ -1931,9 +2010,8 @@
       '<form id="welcomeForm" novalidate>' +
       '<div class="grid-2">' +
       '<label class="field"><span>Day 1 starts</span><input type="date" name="start" value="' + t + '" required></label>' +
-      '<label class="field"><span>Number of days</span><input type="number" inputmode="numeric" name="days" min="1" max="1000" value="' + programDays() + '"></label>' +
+      '<label class="field"><span>Number of days</span><input type="number" inputmode="numeric" name="days" min="1" max="1000" value="' + (settings.program_days || '') + '" required></label>' +
       '</div>' +
-      '<p class="help">Not sure? Start with 60 — you can extend it later.</p>' +
       '<p class="help">Connect your Google Sheet any time from Settings — follow README.md for the one-time setup.</p>' +
       '<div class="btn-row"><button type="button" class="btn secondary" data-close>Later</button><button class="btn" type="submit">Start my journey</button></div>' +
       '</form>'
@@ -1942,8 +2020,10 @@
       e.preventDefault();
       const v = e.target.start.value;
       if (!isValidDate(v)) { toast('Please choose a start date', 'err'); return; }
+      const days = num(e.target.days.value, NaN);
+      if (!Number.isInteger(days) || days < 1 || days > 1000) { toast('Enter a program length from 1 to 1000 days', 'err'); e.target.days.focus(); return; }
       settings.start_date = v;
-      settings.program_days = Math.max(1, Math.min(1000, Math.round(num(e.target.days.value, DEFAULT_LEN))));
+      settings.program_days = days;
       saveSettingKeys(['start_date', 'program_days']);
       closeModal(); renderAll();
       toast('Day 1 is ' + prettyDate(v, true) + '. You’ve got this!', 'ok');

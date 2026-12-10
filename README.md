@@ -1,6 +1,6 @@
 # DaybyDay · Transformation — Setup Guide
 
-A free, mobile-first tracker for your diet and lifestyle transformation. You choose how many days (60 by default) and can extend it any time.
+A free, mobile-first tracker for your diet and lifestyle transformation. Set up your own program length, targets, routines, meal categories, foods, and weekly meal schedule in Settings.
 It's built from plain **HTML + CSS + JavaScript**, hosted free on **GitHub Pages**, and stores every entry in **your own Google Sheet** through a small **Google Apps Script**.
 
 This guide assumes you've never done this before. It takes about **20–30 minutes**, once.
@@ -125,7 +125,7 @@ iPhone (website)  ──►  Apps Script web app  ──►  Your Google Sheet
 ## Step 4: Connect the website to your sheet
 
 1. Open your GitHub Pages link.
-2. The welcome screen asks for your **Day 1 start date** and **number of days** (60 is a good start). Tap **Start my journey**.
+2. The welcome screen asks for your **Day 1 start date** and **number of days**. Enter your own program length and tap **Start my journey**.
 3. Tap the ⚙️ **Settings** icon (top right).
 4. Under **Google Sheets connection**:
    - paste the **Web app URL** from Step 2d
@@ -165,33 +165,32 @@ The site still works fine if you just open it in Safari.
 
 ### Routine
 - Tick / untick each habit. Tap ✏️ to add a note.
-- Hair wash shows only on **Mon & Fri**, hair/body oil only on **Thursday**, the night oil only on **Sunday**. You can change any of this.
-- **Edit your routine:** go to ⚙️ **Settings → Daily routine**. There you can rename a habit, change its time, pick which weekdays it appears (tap the day buttons, or **Set every day**), reorder it with ▲ ▼, delete it 🗑️, or **+ Add habit**. Tap **Save routine** when you're done. Removing a habit hides it from now on, but its past ticks stay in your Google Sheet.
+- The routine starts empty. Go to ⚙️ **Settings → Daily routine** to add your habits, set their times and weekdays, reorder them, or remove them. Tap **Save routine** when you're done. Removing a habit hides it from now on, but its past ticks stay in your Google Sheet.
 - Filters: **All / To do / Done**. On past days "To do" becomes **Missed**.
 - Nothing is ever ticked automatically based on the time.
 
 ### Food
-- The weekly meal plan repeats every week. Tick an item to add its calories, protein and fibre. Untick to subtract them.
+- Add your meal categories and create your weekly meal schedule in **Settings**; it repeats every week. Tick an item to add its calories, protein and fibre. Untick to subtract them.
 - **Skip** marks a meal as skipped. It doesn't count toward calories and doesn't count as a failure.
-- **+ (pink button)** adds anything else you ate. Quick picks (banana, apple, guava, almonds, walnuts, seeds laddu) fill in typical values. You can enter calories only if you don't know the rest. Added foods can be edited ✏️ or deleted 🗑️.
-- "Flex used X / 300" shows how much of your flexible allowance your extra foods used.
+- **+ (pink button)** adds anything else you ate. Add your own reusable quick picks in **Settings → Quick food picks**. You can enter calories only if you don't know the rest. Added foods can be edited ✏️ or deleted 🗑️.
+- "Flex used X / [your allowance]" shows how much of your flexible allowance your extra foods used.
 - **Water:** +250 ml, +500 ml, +1 L, or a custom amount. "Undo 250 ml" fixes mistakes.
 
-> The default calories, protein and fibre per dish are **typical home-cooked estimates**. Adjust them to your real portions in **Settings → Weekly meal schedule**. Days you've already ticked keep the values they were recorded with.
+> There are no pre-filled meals or nutrition estimates. Enter foods and their nutrition values yourself in **Settings → Weekly meal schedule**. Days you've already ticked keep the values they were recorded with.
 
 ### Exercise
 - Enter your total steps, tap +500 / +1,000 / +2,000, or type any number into **Add steps** (e.g. 1,250 after a walk) to add it to the day's total. Also log walking minutes, exercise minutes, exercise type(s) and optional calories burned. Everything saves automatically.
 
 ### Progress
 - Day X / your total days, % completed, days remaining, start date and end date, all worked out from your start date. **Missing a day never resets your progress.**
-- **Streaks:** a day counts as "completed" when you meet the minimum number of goals (default **4 of 6**: routine ≥ 80%, calories within target, protein, water, steps, exercise). Change this in **Settings → Streak rules**, so one missed optional habit doesn't break your streak.
+- **Streaks:** choose the goals and minimum number required in **Settings → Streak rules**. You can make optional goals less likely to break your streak.
 - **Extend your program:** in **Settings → Program & daily targets**, change **Program length (days)** or tap **+7 / +30 / +60 days**. In your last week, the Progress tab also shows **+7 days / Extend +30 days** buttons. All your progress, streaks and history are kept.
 - **Calendar:** one square per program day (it grows when you extend). Pink = completed, lavender = partial, grey = missed. Tap any day to open it.
-- **Weight & BMI:** BMI = weight (kg) ÷ height (m)², using your height (161 cm, editable). The charts show only weights you actually entered, never estimates. Use **+ Log** to add a weight on any day (e.g. your Day 1 weight).
+- **Weight & BMI:** BMI = weight (kg) ÷ height (m)², using the height you enter in Settings. The charts show only weights you actually entered, never estimates. Use **+ Log** to add a weight on any day.
 - **Sunday check-in:** opens automatically on Sundays. If you miss Sunday, it appears the next time you open the app. Once you submit it, it stops asking. The averages are filled in from your logs, and you can edit them.
 
 ### Settings
-Start date, program length (extendable), calorie/protein/fibre/water/step/exercise targets, flexible allowance, height, weight unit (kg/lb), streak rules, the full routine editor (names, times, days, order, add/remove), the weekly meal schedule (edit, add, remove, or copy one day to all days), the Google Sheets connection, and **CSV export** for each tab.
+Start date, program length (extendable), calorie/protein/fibre/water/step/exercise targets, flexible allowance, height, weight unit (kg/lb), streak rules, routine editor, meal categories, personal quick picks, weekly meal schedule (add, edit, remove, or copy one day to all days), Google Sheets connection, and **CSV export** for each tab. Personal settings and lists start empty or zero and are entered through the app UI.
 
 ---
 
